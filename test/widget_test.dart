@@ -55,5 +55,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('TOTAL P&L'), findsOneWidget);
     expect(find.text('RELIANCE'), findsOneWidget);
+
+    // 7. Create a new watchlist via dialog and ensure clean disposal without crash.
+    await tester.tap(find.text('Watchlists'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('New'));
+    await tester.pumpAndSettle();
+    expect(find.text('New Watchlist'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextFormField), 'Banking');
+    await tester.tap(find.text('Create'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Banking (0)'), findsOneWidget);
+    expect(find.text('Banking is empty'), findsOneWidget);
   });
 }
